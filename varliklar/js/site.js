@@ -225,6 +225,97 @@
   })();
 
   /* ============================================================ */
+  /* Hakkımızda kitabı: geniş ekranda iki yaprak ortadaki ciltten     */
+  /* çevrilir. Düğmeler, bölüm adları, ok tuşları, fare tekeri ve     */
+  /* parmakla kaydırma aynı işi yapar. Dar ekranda kitap devre dışı   */
+  /* ============================================================ */
+  var book = doc.querySelector("[data-book]");
+  if (book) (function () {
+    var leaves = [].slice.call(book.querySelectorAll("[data-leaf]"));
+    var pages = [].slice.call(book.querySelectorAll(".pg"));
+    var nav = doc.querySelector("[data-book-nav]");
+    var tabs = [].slice.call(nav.querySelectorAll("[data-go]"));
+    var prev = nav.querySelector("[data-prev]"), next = nav.querySelector("[data-next]");
+    var mq = window.matchMedia("(min-width: 64rem) and (min-height: 38rem)");
+    var at = 0, turning = 0, last = leaves.length;
+    doc.documentElement.classList.add("kitap");
+
+    function stack(i, turned) { leaves[i].style.zIndex = turned ? i + 1 : last - i + 1; }
+    function pose(i, turned) {
+      stack(i, turned);
+      if (hasGsap) gsap.set(leaves[i], { rotationY: turned ? -180 : 0 });
+      else leaves[i].style.transform = turned ? "rotateY(-180deg)" : "";
+    }
+    // Görünmeyen sayfalar klavyeye ve ekran okuyucuya kapalı
+    function sync() {
+      pages.forEach(function (p, i) {
+        p.inert = mq.matches && i !== at * 2 && i !== at * 2 + 1;
+      });
+      tabs.forEach(function (t, i) { if (i === at) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+      prev.disabled = at === 0;
+      next.disabled = at === last;
+    }
+    function bars() {
+      [at * 2, at * 2 + 1].forEach(function (i) {
+        var b = pages[i].querySelectorAll(".hl-bar");
+        if (b.length) gsap.fromTo(b, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power2.inOut", stagger: 0.16, delay: 0.75, overwrite: true });
+      });
+    }
+    function go(n) {
+      n = Math.max(0, Math.min(last, n));
+      if (n === at || turning || !mq.matches || doc.querySelector(".is-open")) return;
+      var from = at, fwd = n > at, list = [];
+      at = n;
+      sync();
+      for (var i = Math.min(from, n); i < Math.max(from, n); i++) list.push(i);
+      if (!fwd) list.reverse();
+      if (!motion) { list.forEach(function (k) { pose(k, fwd); }); return; }
+      bars();
+      list.forEach(function (k, j) {
+        turning++;
+        gsap.timeline({ delay: j * 0.14, onComplete: function () { turning--; } })
+          .set(leaves[k], { zIndex: 20 + (fwd ? -j : j) })
+          .to(leaves[k], { rotationY: fwd ? -180 : 0, duration: 1.15, ease: "power2.inOut" })
+          .set(leaves[k], { zIndex: fwd ? 20 + j : 20 - j }, 0.575)
+          .add(function () { stack(k, fwd); });
+      });
+    }
+    function reset() {
+      if (mq.matches) leaves.forEach(function (l, i) { pose(i, i < at); });
+      else leaves.forEach(function (l) { l.style.transform = ""; l.style.zIndex = ""; });
+      sync();
+    }
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () { go(i); }); });
+    prev.addEventListener("click", function () { go(at - 1); });
+    next.addEventListener("click", function () { go(at + 1); });
+    doc.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") go(at + 1);
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") go(at - 1);
+    });
+    // Teker: bir itiş bir sayfa; itişin kuyruğu ikinci sayfayı çevirmesin
+    var wheelAt = 0;
+    window.addEventListener("wheel", function (e) {
+      if (!mq.matches || e.ctrlKey) return;
+      var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      var now = performance.now(), quiet = now - wheelAt > 160;
+      if (Math.abs(d) < 4) return;
+      wheelAt = now;
+      if (quiet) go(at + (d > 0 ? 1 : -1));
+    }, { passive: true });
+    var tx = null;
+    book.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    book.addEventListener("touchend", function (e) {
+      if (tx === null) return;
+      var d = e.changedTouches[0].clientX - tx;
+      tx = null;
+      if (Math.abs(d) > 50) go(at + (d < 0 ? 1 : -1));
+    }, { passive: true });
+    mq.addEventListener("change", reset);
+    reset();
+  })();
+
+  /* ============================================================ */
   /* Balonlar: tıklanan balon elden kurtulur, ipiyle birlikte uçar  */
   /* ============================================================ */
   var scene = doc.querySelector("[data-scene]");
@@ -945,8 +1036,8 @@
     if (finePointer && strs.length) {
       block.addEventListener("pointermove", function (e) {
         if (e.pointerType !== "mouse" || busy) return;
-        var r = scrib.getBoundingClientRect(), sc = r.width / 480, scY = r.height / 40;
-        var x = (e.clientX - r.left) / sc, y = (e.clientY - r.top) / scY;
+        var r = scrib.getBoundingClientRect(), sc = r.width / 480;
+        var x = (e.clientX - r.left) / sc, y = (e.clientY - r.top) / sc;
         var near = x > 0 && x < 480 && Math.abs(y - restY(x)) < 16;
         var t = near ? Math.max(-11, Math.min(11, (y - restY(x)) * 0.75)) : 0;
         if (near) cx = x;

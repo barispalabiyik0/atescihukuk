@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..700;1,8..60,300..500&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
 <link rel="alternate" hreflang="tr" href="hakkimizda.html">
 <link rel="alternate" hreflang="en" href="about.html">
-<link rel="stylesheet" href="../varliklar/css/site.css?v=22">
+<link rel="stylesheet" href="../varliklar/css/site.css?v=23">
 </head>
 <body>
 <div class="page" id="ust">
@@ -33,13 +33,19 @@
   </header>
 
   <main class="about" id="icerik">
-    <section class="ab-hero" aria-labelledby="baslik">
-      <div class="title-block">
+    <!-- Masaüstünde açık bir kitap: her yaprağın önü ve arkası ayrı sayfa. Dar ekranda sayfalar alt alta akar. -->
+    <div class="bk" data-book>
+      <span class="bk-cover" aria-hidden="true"></span>
+      <div class="pg pg-1">
+        <div class="title-block">
         <h1 class="title" id="baslik" data-title>Hakkımızda</h1>
-        <svg class="scribble" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path data-draw d="M6 22C70 10 150 30 232 18S392 8 474 20"/><path data-draw d="M40 32C150 24 300 36 430 28"/></svg>
+        <svg class="scribble" viewBox="0 0 480 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path data-draw d="M6 22C70 10 150 30 232 18S392 8 474 20"/><path data-draw d="M40 32C150 24 300 36 430 28"/></svg>
       </div>
-      <p class="ab-lead" data-lead>Av. Kardelen Ateşci tarafından kurulan Ateşci Hukuk Bürosu, 2018 yılından bu yana bireylerin, ailelerin ve çocukların hukuki ihtiyaçlarına odaklanan bağımsız bir butik hukuk bürosu olarak faaliyet göstermektedir.</p>
-      <div class="ab-scene">
+        <p class="ab-lead" data-lead>Av. Kardelen Ateşci tarafından kurulan Ateşci Hukuk Bürosu, 2018 yılından bu yana bireylerin, ailelerin ve çocukların hukuki ihtiyaçlarına odaklanan bağımsız bir butik hukuk bürosu olarak faaliyet göstermektedir.</p>
+      </div>
+      <div class="leaf" data-leaf>
+        <div class="pg pg-2">
+          <div class="ab-scene">
         <img class="ab-ground" src="../varliklar/gorseller/menu/cizgi-3.png" alt="" aria-hidden="true">
         <img class="ab-star" data-star="0.10" src="../varliklar/gorseller/menu/yildiz-05.png" alt="" aria-hidden="true">
         <img class="ab-star" data-star="0.22" src="../varliklar/gorseller/menu/yildiz-08.png" alt="" aria-hidden="true">
@@ -58,23 +64,32 @@
         <figcaption class="sr-only">Boya kalemiyle çizilmiş bir terazi</figcaption>
       </figure>
       </div>
-    </section>
-
-    <section class="ab-body" aria-labelledby="anlayis">
-      <h2 class="ab-h2" id="anlayis" data-rise><span class="hl" data-hl><span class="hl-t">Çalışma Anlayışımız</span><img class="hl-bar hl-bar--under" src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span></h2>
-      <div class="ab-text">
-        <p data-rise>Her hukuki uyuşmazlığın kendine özgü koşullara sahip olduğu anlayışıyla hareket eden Ateşci Hukuk Bürosu, müvekkillerinin ihtiyaçlarına uygun, stratejik ve çözüm odaklı hukuki hizmet sunmaktadır. Her dosya yalnızca hukuki boyutuyla değil, müvekkillerin kişisel ve sosyal koşulları da gözetilerek bütüncül bir yaklaşımla ele alınmaktadır.</p>
-        <p data-rise data-hl-group>Büronun çalışma alanlarının başında <span class="hl" data-hl><span class="hl-t">aile hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-1.png" alt=""></span>, <span class="hl" data-hl><span class="hl-t">inşaat hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span>, <span class="hl" data-hl><span class="hl-t">ceza hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-3.png" alt=""></span>, <span class="hl" data-hl><span class="hl-t">çocuk hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-1.png" alt=""></span> ve <span class="hl" data-hl><span class="hl-t">çocuk hakları</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span> gelmektedir. Bu kapsamda aile hukuku uyuşmazlıkları ve ceza yargılamalarının yanı sıra mağdur çocuklar, adli sisteme dâhil olan çocuklar ve çocukların haklarını ilgilendiren hukuki süreçlerde danışmanlık ve avukatlık hizmeti sunulmaktadır.</p>
+        </div>
+        <div class="pg pg-3 pg-bas">
+          <h2 class="ab-h2" id="anlayis" data-rise><span class="hl" data-hl><span class="hl-t">Çalışma Anlayışımız</span><img class="hl-bar hl-bar--under" src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span></h2>
+          <p data-rise>Her hukuki uyuşmazlığın kendine özgü koşullara sahip olduğu anlayışıyla hareket eden Ateşci Hukuk Bürosu, müvekkillerinin ihtiyaçlarına uygun, stratejik ve çözüm odaklı hukuki hizmet sunmaktadır. Her dosya yalnızca hukuki boyutuyla değil, müvekkillerin kişisel ve sosyal koşulları da gözetilerek bütüncül bir yaklaşımla ele alınmaktadır.</p>
+        </div>
       </div>
-    </section>
-
-    <section class="ab-founder" aria-labelledby="kurucu">
-      <h2 class="ab-h2" id="kurucu" data-rise><span class="hl" data-hl><span class="hl-t">Kurucu Avukat</span><img class="hl-bar hl-bar--under" src="../varliklar/gorseller/menu/cizgi-3.png" alt=""></span></h2>
-      <div class="ab-text">
-        <p data-rise>Av. Kardelen Ateşci, Marmara Üniversitesi Hukuk Fakültesi mezunu olup Bahçeşehir Üniversitesi Özel Hukuk Yüksek Lisans Programını tamamlamıştır. 2018 yılından bu yana serbest avukatlık faaliyetini sürdürmekte özellikle aile hukuku, ceza hukuku, inşaat hukuku, çocuk hukuku ve çocuk hakları alanlarında çalışmaktadır.</p>
+      <div class="leaf" data-leaf>
+        <div class="pg pg-4">
+          <p data-rise data-hl-group>Büronun çalışma alanlarının başında <span class="hl" data-hl><span class="hl-t">aile hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-1.png" alt=""></span>, <span class="hl" data-hl><span class="hl-t">inşaat hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span>, <span class="hl" data-hl><span class="hl-t">ceza hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-3.png" alt=""></span>, <span class="hl" data-hl><span class="hl-t">çocuk hukuku</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-1.png" alt=""></span> ve <span class="hl" data-hl><span class="hl-t">çocuk hakları</span><img class="hl-bar" src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span> gelmektedir. Bu kapsamda aile hukuku uyuşmazlıkları ve ceza yargılamalarının yanı sıra mağdur çocuklar, adli sisteme dâhil olan çocuklar ve çocukların haklarını ilgilendiren hukuki süreçlerde danışmanlık ve avukatlık hizmeti sunulmaktadır.</p>
+          <span class="pg-sun" aria-hidden="true"><img src="../varliklar/gorseller/gunes/isinlar.png" alt="" width="560" height="560"><img src="../varliklar/gorseller/gunes/yuz.png" alt="" width="560" height="560"></span>
+        </div>
+        <div class="pg pg-5 pg-bas">
+          <h2 class="ab-h2" id="kurucu" data-rise><span class="hl" data-hl><span class="hl-t">Kurucu Avukat</span><img class="hl-bar hl-bar--under" src="../varliklar/gorseller/menu/cizgi-3.png" alt=""></span></h2>
+          <p data-rise>Av. Kardelen Ateşci, Marmara Üniversitesi Hukuk Fakültesi mezunu olup Bahçeşehir Üniversitesi Özel Hukuk Yüksek Lisans Programını tamamlamıştır. 2018 yılından bu yana serbest avukatlık faaliyetini sürdürmekte özellikle aile hukuku, ceza hukuku, inşaat hukuku, çocuk hukuku ve çocuk hakları alanlarında çalışmaktadır.</p>
+        </div>
+      </div>
+      <div class="pg pg-6">
         <p data-rise>Mesleki çalışmalarının önemli bir bölümünü çocuk hakları alanına ayıran Ateşci, çocuk adalet sistemi ve çocuk hakları alanında avukatlara yönelik meslek içi eğitimlerde eğitmen olarak görev almakta, çeşitli akademik ve mesleki yayınlarda çalışmalarını sürdürmektedir.</p>
+        <span class="pg-books" aria-hidden="true"><img src="../varliklar/gorseller/kitap/kitaplar-ust.png" alt=""><img src="../varliklar/gorseller/kitap/kitaplar-alt.png" alt=""></span>
       </div>
-    </section>
+    </div>
+    <nav class="bk-nav" aria-label="Bölümler" data-book-nav>
+      <button type="button" class="bk-ok bk-ok--geri" aria-label="Önceki sayfa" data-prev><img src="../varliklar/gorseller/ok-yukari.png" alt="" width="160" height="192"></button>
+      <ul><li><button type="button" class="bk-tab" data-go="0"><span>Hakkımızda<img src="../varliklar/gorseller/menu/cizgi-1.png" alt=""></span></button></li><li><button type="button" class="bk-tab" data-go="1"><span>Çalışma Anlayışımız<img src="../varliklar/gorseller/menu/cizgi-2.png" alt=""></span></button></li><li><button type="button" class="bk-tab" data-go="2"><span>Kurucu Avukat<img src="../varliklar/gorseller/menu/cizgi-3.png" alt=""></span></button></li></ul>
+      <button type="button" class="bk-ok bk-ok--ileri" aria-label="Sonraki sayfa" data-next><img src="../varliklar/gorseller/ok-yukari.png" alt="" width="160" height="192"></button>
+    </nav>
   </main>
 
   <footer class="ab-foot">
@@ -91,6 +106,6 @@
 <script src="../varliklar/js/gsap.min.js"></script>
 <script src="../varliklar/js/SplitText.min.js"></script>
 <script src="../varliklar/js/DrawSVGPlugin.min.js"></script>
-<script src="../varliklar/js/site.js?v=17"></script>
+<script src="../varliklar/js/site.js?v=18"></script>
 </body>
 </html>

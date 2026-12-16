@@ -444,14 +444,22 @@ html.akis body { overflow-x: clip; }
   padding-inline: var(--pad);
 }
 
-/* Açılış: solda başlık ve giriş yazısı, sağda çizimlerin toplandığı tek sahne */
-.ab-hero {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 2rem 2.25rem;
+/* Sayfalar dar ekranda alt alta akar; geniş ekranda kitabın sayfaları olur (bkz. Kitap) */
+.leaf { display: contents; }
+.bk-cover, .bk-nav, .pg-sun, .pg-books { display: none; }
+.pg { display: grid; gap: 1.5rem; }
+.pg-1 { padding-top: 2rem; }
+.pg-2 { padding-block: 1.5rem 2.25rem; }
+.pg-bas { padding-top: 2rem; border-top: 1px solid var(--rule); }
+.pg-4, .pg-6 { padding-block: 1.15rem 2.25rem; }
+.pg .title-block { padding: 0; grid-area: auto; align-self: auto; }
+.pg .title { max-width: none; font-size: clamp(2.2rem, 1rem + 4.2vw, 6.2rem); line-height: 1.04; }
+.pg > p:not(.ab-lead) {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--graphite);
+  text-wrap: pretty;
 }
-.ab-hero .title-block { grid-row: auto; padding: 0; align-self: auto; }
-.ab-hero .title { max-width: none; font-size: clamp(2.2rem, 1rem + 4.2vw, 6.2rem); line-height: 1.04; }
 .ab-lead {
   font-family: var(--serif);
   font-weight: 330;
@@ -511,20 +519,6 @@ html.akis body { overflow-x: clip; }
 .ab-scene .ab-star { left: 63%; top: 17%; }
 .ab-scene .ab-star + .ab-star { left: 86%; top: 9%; width: 4%; }
 
-/* Metin bölümleri: solda küçük başlık, sağda tek okuma sütunu */
-.ab-body, .ab-founder {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 2rem 2.25rem;
-  border-top: 1px solid var(--rule);
-}
-.ab-text { display: grid; align-content: start; gap: 1.15em; max-width: 38em; }
-.ab-text p {
-  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
-  line-height: 1.68;
-  color: var(--graphite);
-  text-wrap: pretty;
-}
 /* Terazi: gövde sabit; kol döner, kefeler zincirleriyle asılı sallanır */
 .ab-scale { position: absolute; z-index: 2; right: 1%; bottom: 2%; width: 41%; }
 .sc-btn {
@@ -662,23 +656,113 @@ html.akis body { overflow-x: clip; }
 .to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .to-top.is-js:not(.is-on) { opacity: 0; visibility: hidden; transform: translateY(1.5rem) scale(.6) rotate(-8deg); }
 
-/* Geniş ekran: telefondaki sıra ve yapı aynen, ortada rahat okunan tek sütun */
+/* Tablet ve alçak pencereler: ortada tek sütun */
 @media (min-width: 48rem) {
-  .about { max-width: calc(46rem + 2 * var(--pad)); }
-  /* minmax(0, …): tam genişlikteki çizgi sütunu genişletmesin */
-  .ab-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: clamp(2rem, 6svh, 4rem) 3.25rem; }
-  .ab-hero .title { font-size: clamp(3.25rem, 2.2rem + 2.2vw, 4.25rem); }
-  /* Başlığın altındaki iki çizgi sayfanın sol kenarından sağ kenarına uzanır;
-     ikisi de kenarı biraz aşar ki uçlar ekrana tam değsin */
-  .ab-hero .scribble { width: 100vw; max-width: none; height: 3rem; margin: .5rem 0 0 calc(50% - 50vw); stroke-width: 2.3; }
-  .ab-hero .scribble path:first-child { transform: translateX(-10.8px) scaleX(1.045); }
-  .ab-hero .scribble path:last-child { transform: translateX(-54px) scaleX(1.2513); }
-  .ab-lead { max-width: none; font-size: 1.5rem; line-height: 1.45; }
-  .ab-scene { width: 26rem; margin-top: .5rem; }
-  .ab-body, .ab-founder { gap: 1.75rem; padding-block: 3rem 3.25rem; }
-  .ab-h2 { font-size: 2.1rem; }
-  .ab-text { max-width: none; }
-  .ab-text p { font-size: 1.1875rem; line-height: 1.7; }
+  .about { max-width: calc(42rem + 2 * var(--pad)); }
+  .pg .title { font-size: 4rem; }
+  .pg .scribble { width: 18rem; }
+  .ab-lead { max-width: none; font-size: 1.45rem; line-height: 1.45; }
+  .ab-scene { width: 24rem; }
+  .pg > p:not(.ab-lead) { font-size: 1.125rem; }
+}
+
+/* ---------------------------------------------------------------- */
+/* Kitap: geniş ekranda sayfa, sayfaları çevrilen açık bir kitaptır   */
+/* (html.kitap sınıfını betik ekler; betik yoksa sayfalar akar)       */
+/* ---------------------------------------------------------------- */
+@media (min-width: 64rem) and (min-height: 38rem) {
+  html.kitap .page { display: grid; grid-template-rows: auto 1fr auto; height: 100svh; overflow: clip; }
+  html.kitap .page .top { padding-top: clamp(1rem, 2.4svh, 1.75rem); }
+  html.kitap .about { max-width: none; display: grid; grid-template-rows: 1fr auto; justify-items: center; min-height: 0; padding-top: clamp(.75rem, 2svh, 1.5rem); }
+  html.kitap .ab-foot { width: 100%; padding-block: .5rem clamp(.9rem, 2.4svh, 1.5rem); }
+  html.kitap .to-top { display: none; }
+
+  html.kitap .bk {
+    --yazi: clamp(1.02rem, min(1.5vw, 2.45svh), 1.5rem);
+    position: relative;
+    display: block;
+    width: min(100%, 80rem, 150svh);
+    height: 100%;
+    perspective: 4200px;
+    font-family: var(--serif);
+  }
+  /* Kapak: kızın okuduğu kitap gibi kırmızı boya kalemi */
+  html.kitap .bk-cover {
+    display: block;
+    position: absolute;
+    inset: -.5rem -.7rem -.8rem;
+    border-radius: .9rem 1.1rem 1rem .8rem;
+    background: url("../gorseller/menu/cizgi-1.png") center / 190% 420% #d9534f;
+    border: 2px solid var(--ink);
+  }
+  html.kitap .leaf {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  html.kitap .pg {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    align-content: center;
+    gap: clamp(1rem, 3svh, 2rem);
+    padding: clamp(1.5rem, 4svh, 3rem) clamp(2.25rem, 4.6vw, 4.75rem);
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+  /* Sol sayfalar ve sağ sayfalar: kenarlar elle çizilmiş gibi hafif eğri, ortada cilt gölgesi */
+  html.kitap .pg-1, html.kitap .pg-3, html.kitap .pg-5 {
+    border-right-width: .75px;
+    border-radius: 14px 5px 4px 22px / 20px 60px 40px 12px;
+    background: linear-gradient(to left, rgba(30,43,63,.13), rgba(30,43,63,.03) 5%, transparent 12%), var(--paper);
+  }
+  html.kitap .pg-2, html.kitap .pg-4, html.kitap .pg-6 {
+    border-left-width: .75px;
+    border-radius: 5px 18px 14px 4px / 60px 12px 22px 40px;
+    background: linear-gradient(to right, rgba(30,43,63,.13), rgba(30,43,63,.03) 5%, transparent 12%), var(--paper);
+  }
+  html.kitap .pg-1 { left: 0; }
+  /* Metin sayfaları üstten başlar, karşılıklı iki sayfa aynı hizada; çizim sayfanın altına oturur */
+  html.kitap .pg-3, html.kitap .pg-4, html.kitap .pg-5, html.kitap .pg-6 { align-content: start; padding-top: clamp(2rem, 9svh, 6rem); }
+  html.kitap .pg-4, html.kitap .pg-6 { align-content: space-between; }
+  html.kitap .pg-6 { left: 50%; }
+  html.kitap .leaf .pg { width: 100%; left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  html.kitap .leaf .pg:last-child { transform: rotateY(180deg); }
+
+  html.kitap .pg .title { font-size: clamp(3rem, min(5.2vw, 9.5svh), 5.25rem); }
+  html.kitap .pg .scribble { width: min(20rem, 80%); }
+  html.kitap .ab-lead { font-size: calc(var(--yazi) * 1.1); line-height: 1.5; }
+  html.kitap .pg > p:not(.ab-lead) { font-size: var(--yazi); line-height: 1.6; }
+  html.kitap .ab-h2 { font-size: clamp(1.9rem, min(3vw, 5.4svh), 2.9rem); }
+  html.kitap .ab-scene { width: min(100%, 62svh); }
+  html.kitap .pg-sun { display: block; position: relative; width: clamp(5.5rem, 17svh, 9.5rem); aspect-ratio: 1; justify-self: center; }
+  html.kitap .pg-sun img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  html.kitap .pg-books { display: block; position: relative; width: clamp(6rem, 18svh, 10rem); justify-self: center; }
+  html.kitap .pg-books img { position: relative; display: block; width: 100%; height: auto; }
+  html.kitap .pg-books img:first-child { z-index: 1; width: 88%; margin: 0 0 -22% 5%; }
+
+  /* Sayfa çevirme satırı */
+  html.kitap .bk-nav { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 2.5vw, 2.5rem); padding-top: clamp(1.1rem, 2.6svh, 1.75rem); }
+  .bk-nav ul { display: flex; gap: clamp(.75rem, 2vw, 2rem); }
+  .bk-tab { min-height: 2.75rem; padding: 0 .4rem; font-family: var(--serif); font-size: 1.125rem; color: var(--lead); transition: color .3s var(--ease); }
+  .bk-tab span { position: relative; display: inline-block; padding-bottom: .3rem; }
+  .bk-tab img { position: absolute; left: 0; bottom: -.1rem; width: 100%; height: .28rem; max-width: none; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); }
+  .bk-tab:hover, .bk-tab[aria-current] { color: var(--ink); }
+  .bk-tab[aria-current] img { transform: none; }
+  .bk-ok { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; transition: transform .35s var(--ease), opacity .3s; }
+  .bk-ok img { width: 1.7rem; height: auto; }
+  .bk-ok--geri img { transform: rotate(-90deg); }
+  .bk-ok--ileri img { transform: rotate(90deg); }
+  .bk-ok--geri:hover { transform: translateX(-.25rem); }
+  .bk-ok--ileri:hover { transform: translateX(.25rem); }
+  .bk-ok:disabled { opacity: .25; cursor: default; transform: none; }
 }
 
 /* ---------------------------------------------------------------- */
@@ -709,7 +793,7 @@ html.akis body { overflow-x: clip; }
   .quote-block figcaption { margin-top: .4rem; font-size: .8125rem; }
 
   /* Hakkımızda */
-  .ab-hero .title { font-size: clamp(2.2rem, 11vw, 2.9rem); }
+  .pg .title { font-size: clamp(2.2rem, 11vw, 2.9rem); }
   .ab-lead { font-size: 1.125rem; line-height: 1.45; letter-spacing: -0.006em; }
 
   /* Alt bilgi: konum solda, dil sağda, telif altta */
