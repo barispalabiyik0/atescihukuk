@@ -677,13 +677,86 @@ html.akis body { overflow-x: clip; }
   .ab-side-in { position: sticky; top: 2.5rem; }
   .ab-reader { width: min(88%, 20rem); margin-top: clamp(2rem, 5svh, 3.5rem); }
 }
+/* ---------------------------------------------------------------- */
+/* Mobil düzen (telefonlar): kendi ölçüleri ve kendi yerleşimi        */
+/* ---------------------------------------------------------------- */
 @media (max-width: 47.99rem) {
-  .ab-hero { min-height: 0; padding-top: 3.5rem; }
-  .ab-hero > .title-block { padding-right: 5rem; }
-  .ab-kite { top: .75rem; width: 3.4rem; }
-  .ab-string { height: 4.5rem; }
-  .ab-hero .ab-star:nth-of-type(1) { right: 5rem; top: 1.2rem; }
+  .top { --lh: 2.5rem; padding-top: 1rem; }
+
+  /* Ana sayfa: içerik sığıyorsa tek ekran, sığmıyorsa kayar */
+  html, body { height: auto; overflow: visible; overscroll-behavior: auto; }
+  body { overflow-x: clip; }
+  .stage { height: auto; min-height: 100svh; }
+  .stage .title-block { padding-block: 1.25rem .25rem; }
+  .stage .title { font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1.04; letter-spacing: -0.032em; }
+  html[lang="en"] .stage .title { max-width: 19ch; }
+  .scribble { width: min(11.5rem, 44vw); margin-top: .6rem; }
+  /* "2018'den bu yana" başlık çizgisinin hizasında sağda; çizim altında tek başına durur */
+  .desk { container-type: normal; min-height: calc(min(63vw, 21rem) + 1rem); }
+  .since { top: -1.7rem; right: var(--pad); font-size: .8125rem; }
+  .scene {
+    top: 50%;
+    bottom: auto;
+    width: min(90%, 30rem);
+    transform: translate(-50%, -50%);
+  }
+  .quote-block { padding-block: .75rem 1.25rem; }
+  .quote-block blockquote { font-size: 1.0625rem; line-height: 1.42; text-wrap: balance; }
+  .quote-block figcaption { margin-top: .4rem; font-size: .8125rem; }
+
+  /* Hakkımızda: açılış */
+  .ab-hero { min-height: 0; gap: 1.5rem; padding-block: 2.25rem 0; }
+  .ab-hero > .title-block { padding-right: 4.5rem; }
+  .ab-hero .title { font-size: clamp(2.2rem, 11vw, 2.9rem); line-height: 1.04; }
+  .ab-lead { font-size: 1.1875rem; line-height: 1.45; letter-spacing: -0.006em; }
+  .ab-kite { top: 1.1rem; right: .1rem; width: 2.6rem; }
+  /* İp balonun düğümünden başlar */
+  .ab-string { width: 40%; height: 3.6rem; margin: -.55rem 0 0 1%; }
+  .ab-hero .ab-star:nth-of-type(1) { right: 4rem; top: 1.1rem; width: 1rem; }
   .ab-hero .ab-star:nth-of-type(2), .ab-body .ab-star { display: none; }
+
+  /* Terazi iki ince çizginin ortasında durur, bölümleri ayırır */
+  .ab-body { gap: 1.5rem; padding-block: 1.75rem 2.5rem; }
+  .ab-scale { display: flex; align-items: center; gap: 1.25rem; width: 100%; margin: 0; }
+  .ab-scale::before, .ab-scale::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .ab-scale .sc-btn { flex: none; width: 7.5rem; }
+  .ab-text { gap: 1.1em; }
+  .ab-text p { font-size: 1rem; line-height: 1.65; }
+
+  /* Kurucu: başlık solda, kitap okuyan kız sağda */
+  .ab-founder { gap: 1.25rem; padding-block: 2rem 2.5rem; }
+  .ab-side-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .ab-h2 { font-size: clamp(1.3rem, 7vw, 1.8rem); }
+  .ab-reader { flex: none; width: clamp(6rem, 52vw - 4.4rem, 9rem); margin: 0; }
+
+  /* Alt bilgi: konum solda, dil sağda, telif altta */
+  .ab-foot, .stage > .ab-foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .6rem 1rem;
+    padding: 0 var(--pad) calc(1.1rem + env(safe-area-inset-bottom));
+    font-size: .75rem;
+  }
+  .ab-foot::before { content: ""; grid-column: 1 / -1; height: 1px; margin-bottom: .35rem; background: var(--rule); }
+  .ft-right { display: contents; }
+  .ft-copy { grid-column: 1 / -1; }
+  /* Küçük yazıya rağmen dokunma alanı geniş */
+  .ft-lang a { position: relative; }
+  .ft-lang a::before { content: ""; position: absolute; inset: -.9rem -.6rem; }
+
+  /* Yukarı ok metnin üstüne gelince okunaklı kalsın diye kâğıt bir daire içinde */
+  .to-top {
+    display: grid;
+    place-items: center;
+    right: .75rem;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px rgba(30,43,63,.07), 0 8px 20px -8px rgba(30,43,63,.35);
+  }
+  .to-top img { width: 1.5rem; }
 }
 
 /* Hareket açıkken kaydırınca belirecek öğeler önce gizli bekler */
