@@ -17,7 +17,8 @@
   var ad = document.getElementById("yg-ad");
   var sifre = document.getElementById("yg-sifre");
   var gonder = form.querySelector(".cf-send");
-  var panel = document.querySelector(".yg-panel");
+  var giris = document.querySelector(".yg");
+  var panel = document.querySelector(".pn");
   var goster = form.querySelector("[data-goster]");
 
   function check(el, text) {
@@ -57,7 +58,7 @@
     note.textContent = "Denetleniyor...";
     ozet(metin).then(function (o) {
       note.textContent = "";
-      if (o === OZET) { ad.value = ""; goruntule(true); panel.focus(); }
+      if (o === OZET) { ad.value = ""; goruntule(true); panel.querySelector("h1").focus(); }
       else { note.textContent = "Kullanıcı adı ya da şifre yanlış."; sifre.focus(); }
     }).catch(function () {
       note.textContent = "Giriş yapılamadı. Lütfen yeniden deneyin.";
@@ -73,8 +74,11 @@
 
   function goruntule(acik) {
     try { if (acik) sessionStorage.setItem(ANAHTAR, OZET); else sessionStorage.removeItem(ANAHTAR); } catch (e) {}
-    form.hidden = acik;
+    giris.hidden = acik;
     panel.hidden = !acik;
+    window.scrollTo(0, 0);
+    document.title = (acik ? "Ana Sayfa | Yönetici Paneli" : "Yönetici Girişi") + " | Ateşci Hukuk";
+    if (acik) window.panelYukle();
   }
   panel.querySelector("[data-cikis]").addEventListener("click", function () { goruntule(false); ad.focus(); });
   try { if (sessionStorage.getItem(ANAHTAR) === OZET) goruntule(true); } catch (e) {}
