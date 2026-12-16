@@ -673,11 +673,37 @@ html.akis body { overflow-x: clip; }
   .ab-hero > .title-block { align-self: end; }
   .ab-hero > .ab-lead { align-self: start; font-size: clamp(1.2rem, .95rem + .85vw, 1.75rem); line-height: 1.42; }
   .ab-scene { grid-column: 2; grid-row: 1 / 3; align-self: center; width: min(100%, 29rem); }
-  .ab-body, .ab-founder {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    column-gap: clamp(1.5rem, 3vw, 3rem);
-    padding-block: clamp(2.25rem, 6svh, 3.5rem);
+}
+
+/* Masaüstü: solda başlık ve sahne yerinde durur, sağda yazı tek sütunda akar */
+@media (min-width: 64rem) {
+  .page { --ara: clamp(3rem, 7vw, 7.5rem); --gen: min(100vw, var(--max)); }
+  /* Yukarı ok yazının üstüne gelmesin diye iki sütunun arasındaki boşlukta durur */
+  .page .to-top {
+    --w: clamp(3.1rem, 2.6rem + 1vw, 3.9rem);
+    right: auto;
+    left: calc((100vw - var(--gen)) / 2 + var(--pad) + (var(--gen) - 2 * var(--pad) - var(--ara)) * 5 / 11 + (var(--ara) - var(--w)) / 2);
+    width: var(--w);
   }
+  .about {
+    --t: clamp(4rem, 1.5rem + 3.6vw, 5.75rem);      /* başlık boyu */
+    --ust: clamp(2.5rem, 9svh, 5.5rem);             /* üst boşluk */
+    --yap: clamp(1.5rem, 8svh, 5rem);               /* kaydırınca durduğu yer */
+    --in: calc(var(--t) * 1.04 + 5.25rem);          /* başlıktan sahneye */
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--ara);
+    padding-top: var(--ust);
+    padding-bottom: 1rem;
+  }
+  .ab-hero { display: contents; }
+  .ab-hero > .title-block, .ab-scene { grid-column: 1; grid-row: 1 / 4; align-self: start; position: sticky; }
+  .ab-hero > .title-block { top: var(--yap); }
+  .ab-hero .title { font-size: var(--t); }
+  .ab-scene { top: calc(var(--yap) + var(--in)); width: min(100%, 30rem); margin: var(--in) 0 0; }
+  .ab-hero > .ab-lead { grid-column: 2; grid-row: 1; margin-top: calc(var(--t) * .2); padding-bottom: 2.75rem; font-size: clamp(1.4rem, 1rem + .75vw, 1.75rem); line-height: 1.42; }
+  .ab-body, .ab-founder { grid-column: 2; gap: 1.5rem; padding-block: 2.5rem 2.75rem; }
+  .ab-text { max-width: none; }
 }
 
 /* ---------------------------------------------------------------- */
