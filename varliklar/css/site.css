@@ -444,17 +444,14 @@ html.akis body { overflow-x: clip; }
   padding-inline: var(--pad);
 }
 
-/* Açılış: başlık, giriş paragrafı ve sağda ipiyle sallanan balon */
+/* Açılış: solda başlık ve giriş yazısı, sağda çizimlerin toplandığı tek sahne */
 .ab-hero {
-  position: relative;
   display: grid;
-  align-content: center;
-  gap: clamp(1.75rem, 5svh, 3.5rem);
-  min-height: calc(100svh - 7rem);
-  padding-block: clamp(2.5rem, 8svh, 6rem) clamp(3rem, 9svh, 7rem);
+  gap: 1.5rem;
+  padding-block: 2rem 2.25rem;
 }
 .ab-hero .title-block { grid-row: auto; padding: 0; align-self: auto; }
-.ab-hero .title { max-width: none; font-size: clamp(3rem, 1.2rem + 6vw, 8rem); }
+.ab-hero .title { max-width: none; font-size: clamp(2.2rem, 1rem + 4.2vw, 6.2rem); line-height: 1.04; }
 .ab-lead {
   font-family: var(--serif);
   font-weight: 330;
@@ -467,13 +464,25 @@ html.akis body { overflow-x: clip; }
   text-wrap: pretty;
 }
 
+/* Sahne: çimende oturan kız, kitaplarına bağlı balon ve terazi.
+   Yerler sahnenin genişliğine göre; sahne büyüyüp küçülünce bütün kalır */
+.ab-scene {
+  position: relative;
+  width: min(100%, 18.5rem);
+  margin-inline: auto;
+  aspect-ratio: 100 / 72;
+}
+.ab-ground { position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; height: 4%; max-width: none; pointer-events: none; user-select: none; }
 .ab-kite {
   position: absolute;
-  z-index: 2;
-  top: clamp(.5rem, 4svh, 3rem);
-  right: 0;
-  width: clamp(3.6rem, 2.6rem + 3vw, 6.4rem);
-  transform-origin: 50% 100%;
+  z-index: 1;
+  left: 40.8%;
+  top: 2%;
+  width: 13%;
+  height: 82%;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 21% 100%;
   pointer-events: none;
 }
 .ab-balloon {
@@ -489,47 +498,35 @@ html.akis body { overflow-x: clip; }
 .ab-balloon:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .ab-string {
   display: block;
-  width: 60%;
-  height: clamp(9rem, 26svh, 17rem);
-  margin: -2px auto 0;
-  margin-left: 14%;
+  flex: 1;
+  min-height: 0;
+  width: 40%;
+  margin: -.5rem 0 0 1%;
   overflow: visible;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-          mask-image: linear-gradient(#000 55%, transparent);
 }
-.ab-string path { fill: none; stroke: #46413d; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; }
+.ab-string path { fill: none; stroke: #46413d; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; }
 
-/* Menüdeki yıldızlardan birkaçı kenarlarda durur */
-.ab-star {
-  position: absolute;
-  z-index: 0;
-  width: clamp(1.1rem, .8rem + .9vw, 1.9rem);
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-}
-.ab-hero .ab-star:nth-of-type(1) { right: clamp(5rem, 14vw, 13rem); top: clamp(2rem, 12svh, 7rem); }
-.ab-hero .ab-star:nth-of-type(2) { right: clamp(1rem, 3vw, 3rem); bottom: clamp(2rem, 10svh, 6rem); width: clamp(.9rem, .7rem + .6vw, 1.4rem); }
+/* Menüdeki yıldızlardan ikisi terazinin üstünde durur */
+.ab-star { position: absolute; z-index: 0; width: 5%; height: auto; pointer-events: none; user-select: none; }
+.ab-scene .ab-star { left: 63%; top: 17%; }
+.ab-scene .ab-star + .ab-star { left: 86%; top: 9%; width: 4%; }
 
-/* Metin bölümleri */
+/* Metin bölümleri: solda küçük başlık, sağda tek okuma sütunu */
 .ab-body, .ab-founder {
-  position: relative;
   display: grid;
   gap: 1.5rem;
-  padding-block: clamp(3rem, 9svh, 6.5rem);
+  padding-block: 2rem 2.25rem;
+  border-top: 1px solid var(--rule);
 }
-.ab-founder { border-top: 1px solid var(--rule); }
-.ab-text { display: grid; align-content: start; gap: 1.35em; max-width: 37em; }
+.ab-text { display: grid; align-content: start; gap: 1.15em; max-width: 38em; }
 .ab-text p {
-  font-size: clamp(1.0625rem, 1rem + .25vw, 1.2rem);
-  line-height: 1.72;
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  line-height: 1.68;
   color: var(--graphite);
   text-wrap: pretty;
 }
-.ab-body .ab-star { left: 0; top: clamp(3.5rem, 10svh, 7rem); }
-.ab-side { position: relative; }
 /* Terazi: gövde sabit; kol döner, kefeler zincirleriyle asılı sallanır */
-.ab-scale { width: min(100%, 11rem); margin: 0 0 .5rem; }
+.ab-scale { position: absolute; z-index: 2; right: 1%; bottom: 2%; width: 41%; }
 .sc-btn {
   position: relative;
   display: block;
@@ -545,7 +542,7 @@ html.akis body { overflow-x: clip; }
 .sc-kefe { z-index: 3; }
 
 /* Kitap okuyan kız: yıldızlar ayrı katman; parlar, tıklayınca sıçrar */
-.ab-reader { width: min(100%, 13rem); margin-top: 1.75rem; }
+.ab-reader { position: absolute; z-index: 2; left: 3%; bottom: 2%; width: 45%; }
 .rd-btn {
   position: relative;
   display: block;
@@ -586,8 +583,8 @@ html.akis body { overflow-x: clip; }
   font-family: var(--serif);
   font-weight: 340;
   font-variation-settings: "opsz" 48;
-  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem);
-  line-height: 1.04;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.2rem);
+  line-height: 1.15;
   letter-spacing: -0.028em;
   color: var(--ink);
 }
@@ -666,17 +663,23 @@ html.akis body { overflow-x: clip; }
 .to-top.is-js:not(.is-on) { opacity: 0; visibility: hidden; transform: translateY(1.5rem) scale(.6) rotate(-8deg); }
 
 @media (min-width: 48rem) {
-  .ab-hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .ab-hero > .title-block, .ab-hero > .ab-lead { grid-column: 1 / 10; }
-  .ab-kite { right: clamp(1rem, 6vw, 7rem); }
-  .ab-body, .ab-founder { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); }
-  .ab-body .ab-text { grid-column: 5 / 12; }
-  .ab-body .ab-scale { grid-column: 1 / 5; grid-row: 1; align-self: start; width: min(82%, 18.5rem); margin: .25rem 0 0; }
-  .ab-side { grid-column: 1 / 5; }
-  .ab-founder .ab-text { grid-column: 5 / 12; }
-  .ab-side-in { position: sticky; top: 2.5rem; }
-  .ab-reader { width: min(88%, 20rem); margin-top: clamp(2rem, 5svh, 3.5rem); }
+  .ab-hero {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: clamp(1.5rem, 4svh, 2.5rem) clamp(1.5rem, 4vw, 5rem);
+    padding-block: clamp(2.5rem, 9svh, 6rem);
+  }
+  .ab-hero > .title-block { align-self: end; }
+  .ab-hero > .ab-lead { align-self: start; font-size: clamp(1.2rem, .95rem + .85vw, 1.75rem); line-height: 1.42; }
+  .ab-scene { grid-column: 2; grid-row: 1 / 3; align-self: center; width: min(100%, 29rem); }
+  .ab-body, .ab-founder {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    padding-block: clamp(2.25rem, 6svh, 3.5rem);
+  }
 }
+
 /* ---------------------------------------------------------------- */
 /* Mobil düzen (telefonlar): kendi ölçüleri ve kendi yerleşimi        */
 /* ---------------------------------------------------------------- */
@@ -704,30 +707,9 @@ html.akis body { overflow-x: clip; }
   .quote-block blockquote { font-size: 1.0625rem; line-height: 1.42; text-wrap: balance; }
   .quote-block figcaption { margin-top: .4rem; font-size: .8125rem; }
 
-  /* Hakkımızda: açılış */
-  .ab-hero { min-height: 0; gap: 1.5rem; padding-block: 2.25rem 0; }
-  .ab-hero > .title-block { padding-right: 4.5rem; }
-  .ab-hero .title { font-size: clamp(2.2rem, 11vw, 2.9rem); line-height: 1.04; }
-  .ab-lead { font-size: 1.1875rem; line-height: 1.45; letter-spacing: -0.006em; }
-  .ab-kite { top: 1.1rem; right: .1rem; width: 2.6rem; }
-  /* İp balonun düğümünden başlar */
-  .ab-string { width: 40%; height: 3.6rem; margin: -.55rem 0 0 1%; }
-  .ab-hero .ab-star:nth-of-type(1) { right: 4rem; top: 1.1rem; width: 1rem; }
-  .ab-hero .ab-star:nth-of-type(2), .ab-body .ab-star { display: none; }
-
-  /* Terazi iki ince çizginin ortasında durur, bölümleri ayırır */
-  .ab-body { gap: 1.5rem; padding-block: 1.75rem 2.5rem; }
-  .ab-scale { display: flex; align-items: center; gap: 1.25rem; width: 100%; margin: 0; }
-  .ab-scale::before, .ab-scale::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-  .ab-scale .sc-btn { flex: none; width: 7.5rem; }
-  .ab-text { gap: 1.1em; }
-  .ab-text p { font-size: 1rem; line-height: 1.65; }
-
-  /* Kurucu: başlık solda, kitap okuyan kız sağda */
-  .ab-founder { gap: 1.25rem; padding-block: 2rem 2.5rem; }
-  .ab-side-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .ab-h2 { font-size: clamp(1.3rem, 7vw, 1.8rem); }
-  .ab-reader { flex: none; width: clamp(6rem, 52vw - 4.4rem, 9rem); margin: 0; }
+  /* Hakkımızda */
+  .ab-hero .title { font-size: clamp(2.2rem, 11vw, 2.9rem); }
+  .ab-lead { font-size: 1.125rem; line-height: 1.45; letter-spacing: -0.006em; }
 
   /* Alt bilgi: konum solda, dil sağda, telif altta */
   .ab-foot, .stage > .ab-foot {
