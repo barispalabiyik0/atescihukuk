@@ -1,3 +1,7 @@
+/* site.css ana sayfayı tek ekrana kilitler; giriş ve panel kaymalı */
+html, body { height: auto; overflow: visible; overscroll-behavior: auto; }
+body { overflow-x: clip; }
+
 /* Yönetici girişi: alanlar ve düğme site.css'teki iletişim formuyla aynı */
 .yg {
   display: flex;

@@ -270,13 +270,17 @@
 
     function olcekle() {
       if (!cerceve) return;
-      const en = kutu.clientWidth, y = Math.max(420, window.innerHeight - 220);
+      const en = kutu.clientWidth;
       oran = Math.min(1, en / genislik);
+      // Pencereye sığacak kadar yüksek; sayfanın bir ekranı (masaüstünde 720 px) hep bütün görünür
+      const ust = kutu.getBoundingClientRect().top + window.scrollY, bosluk = document.documentElement.clientHeight - ust - 88;
+      const y = Math.round(Math.max(genislik > 800 ? 720 * oran : 480, bosluk));
       kutu.style.height = y + "px";
       Object.assign(cerceve.style, { width: genislik + "px", height: y / oran + "px", transform: "scale(" + oran + ")", left: Math.max(0, (en - genislik * oran) / 2) + "px" });
     }
     const gozle = new ResizeObserver(olcekle);
     gozle.observe(kutu);
+    window.addEventListener("resize", olcekle);
 
     function ciz() {
       const kaydir = cerceve && cerceve.contentWindow ? cerceve.contentWindow.scrollY : 0;
@@ -292,7 +296,8 @@
       taban.setAttribute("data-yg", "");
       taban.href = new URL("../sayfalar/", location.href).href;
       bicim.setAttribute("data-yg", "");
-      bicim.textContent = "body *{cursor:pointer!important}[data-yg-ustte]{outline:1px solid #3a4b68!important;outline-offset:3px}[data-yg-secili]{outline:2px solid #1e2b3f!important;outline-offset:4px}[contenteditable]{cursor:text!important}.to-top{display:none!important}";
+      // Çerçevenin sonuna gelince kaydırma panele geçsin
+      bicim.textContent = "html,body{overscroll-behavior:auto!important}body *{cursor:pointer!important}[data-yg-ustte]{outline:1px solid #3a4b68!important;outline-offset:3px}[data-yg-secili]{outline:2px solid #1e2b3f!important;outline-offset:4px}[contenteditable]{cursor:text!important}.to-top{display:none!important}";
       d.head.prepend(taban);
       d.head.append(bicim);
       const yeni = h("iframe", { title: "Sayfa önizlemesi", srcdoc: "<!DOCTYPE html>" + d.documentElement.outerHTML });
@@ -521,7 +526,7 @@
       if (!Object.values(ANA).includes(yol)) yan.append(dugme("Sayfayı sil", () => sayfaSil(yol).catch(hataYaz), { className: "dz-d dz-sil" }));
     }
     ciz();
-    return () => gozle.disconnect();
+    return () => { gozle.disconnect(); window.removeEventListener("resize", olcekle); };
   };
 
   /* ---------- Site menüsü ---------- */
