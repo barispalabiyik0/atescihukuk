@@ -11,12 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..700;1,8..60,300..500&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
 <link rel="stylesheet" href="../varliklar/css/site.css?v=29">
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 <main class="yg">
-  <img class="yg-logo" src="../varliklar/gorseller/logo.png" alt="Ateşci Hukuk" width="600" height="334">
-  <h1 class="cf-title yg-title">Yönetici Girişi</h1>
+  <h1><img class="yg-logo" src="../varliklar/gorseller/logo.png" alt="Ateşci Hukuk" width="600" height="334"></h1>
   <form class="yg-form" novalidate>
     <div class="cf-f">
       <label for="yg-ad">Kullanıcı adı</label>
@@ -32,8 +31,12 @@
     <button type="submit" class="cf-send" disabled>Giriş yap</button>
     <p class="cf-note" role="status" aria-live="polite"></p>
   </form>
+  <section class="yg-panel" aria-label="Yönetici paneli" tabindex="-1" hidden>
+    <p>Giriş yapıldı. Panelde henüz içerik yok.</p>
+    <button type="button" class="cf-send" data-cikis>Çıkış yap</button>
+  </section>
   <noscript><p class="cf-note">Giriş için tarayıcınızda JavaScript açık olmalı.</p></noscript>
 </main>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>

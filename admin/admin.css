@@ -10,7 +10,6 @@
   padding-block: 2rem 4rem;
 }
 .yg-logo { width: 11rem; height: auto; margin: 0 auto 1.75rem; }
-.yg-title { text-align: center; }
 .yg-form { display: grid; gap: 1.1rem; margin-top: 1.75rem; }
 .yg-sifre { position: relative; }
 .yg-sifre > input { padding-right: 5rem; }
@@ -29,3 +28,6 @@
 .yg-goster:focus-visible { outline-offset: -5px; }
 .yg-form .cf-send { width: 100%; margin-top: .3rem; }
 .yg .cf-note { text-align: center; }
+.yg-form[hidden], .yg-panel[hidden] { display: none; }
+.yg-panel { margin-top: 1rem; text-align: center; }
+.yg-panel .cf-send { width: 100%; margin-top: 1.4rem; }

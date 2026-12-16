@@ -1,15 +1,23 @@
 /*
- * Ateşci Hukuk – yönetici girişi
- * Bu depo herkese açık: buraya şifre, şifre özeti ya da gizli anahtar YAZILMAZ.
- * Şifreyi bir sunucu denetlemeli. Sunucu bağlanana kadar hiçbir bilgi girişe yetmez
- * ve yazılanlar hiçbir yere gönderilmez.
+ * Ateşci Hukuk – GEÇİCİ yönetici girişi
+ * Denetim tarayıcıda yapılır; kodu bilen biri bunu aşabilir. Gerçek koruma DEĞİLDİR.
+ * Bu sayfaya ve bu herkese açık depoya gizli bilgi, müvekkil verisi ya da form iletisi konmaz.
+ * Gerçek veri gelmeden önce şifreyi bir sunucu denetlemeli.
  */
 (function () {
   "use strict";
+  // PBKDF2-SHA256("kullanıcı adı:şifre"); şifrenin kendisi burada yazmaz
+  var TUZ = "6b33bcdecfc67d68928f0fe1ef5e42b2";
+  var TUR = 600000;
+  var OZET = "514722a85baf8742ff3b84138c95ff6d74283e603bdce9b03a92bcdc987b4a6b";
+  var ANAHTAR = "yg-acik"; // Oturum sekme kapanınca biter
+
   var form = document.querySelector(".yg-form");
   var note = form.querySelector(".cf-note");
   var ad = document.getElementById("yg-ad");
   var sifre = document.getElementById("yg-sifre");
+  var gonder = form.querySelector(".cf-send");
+  var panel = document.querySelector(".yg-panel");
   var goster = form.querySelector("[data-goster]");
 
   function check(el, text) {
@@ -42,10 +50,35 @@
     sifreGoster(false);
     var bos = alanlar.filter(function (a) { return !check(a[0], a[1]); });
     if (bos.length) { bos[0][0].focus(); return; }
+    var metin = ad.value.trim().toLowerCase() + ":" + sifre.value;
     sifre.value = "";
-    note.textContent = "Yönetici girişi henüz etkin değil. Bilgileriniz gönderilmedi.";
+    if (!window.crypto || !crypto.subtle) { note.textContent = "Giriş için sayfayı https ile açın."; return; }
+    gonder.disabled = true;
+    note.textContent = "Denetleniyor...";
+    ozet(metin).then(function (o) {
+      note.textContent = "";
+      if (o === OZET) { ad.value = ""; goruntule(true); panel.focus(); }
+      else { note.textContent = "Kullanıcı adı ya da şifre yanlış."; sifre.focus(); }
+    }).catch(function () {
+      note.textContent = "Giriş yapılamadı. Lütfen yeniden deneyin.";
+    }).then(function () { gonder.disabled = false; });
   });
 
+  function ozet(metin) {
+    var tuz = new Uint8Array(TUZ.match(/../g).map(function (x) { return parseInt(x, 16); }));
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(metin), "PBKDF2", false, ["deriveBits"])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: tuz, iterations: TUR }, k, 256); })
+      .then(function (b) { return Array.from(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
+  }
+
+  function goruntule(acik) {
+    try { if (acik) sessionStorage.setItem(ANAHTAR, OZET); else sessionStorage.removeItem(ANAHTAR); } catch (e) {}
+    form.hidden = acik;
+    panel.hidden = !acik;
+  }
+  panel.querySelector("[data-cikis]").addEventListener("click", function () { goruntule(false); ad.focus(); });
+  try { if (sessionStorage.getItem(ANAHTAR) === OZET) goruntule(true); } catch (e) {}
+
   // Düğme ancak betik çalışınca açılır; yoksa tarayıcı şifreyi adres satırına yazabilirdi
-  form.querySelector(".cf-send").disabled = false;
+  gonder.disabled = false;
 })();
