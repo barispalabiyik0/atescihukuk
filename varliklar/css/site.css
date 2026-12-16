@@ -665,9 +665,14 @@ html.akis body { overflow-x: clip; }
 /* Geniş ekran: telefondaki sıra ve yapı aynen, ortada rahat okunan tek sütun */
 @media (min-width: 48rem) {
   .about { max-width: calc(46rem + 2 * var(--pad)); }
-  .ab-hero { gap: 2rem; padding-block: clamp(2rem, 6svh, 4rem) 3.25rem; }
-  .ab-hero .title { font-size: clamp(3.75rem, 2.5rem + 2.6vw, 5rem); }
-  .ab-hero .scribble { width: 21rem; }
+  /* minmax(0, …): tam genişlikteki çizgi sütunu genişletmesin */
+  .ab-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: clamp(2rem, 6svh, 4rem) 3.25rem; }
+  .ab-hero .title { font-size: clamp(3.25rem, 2.2rem + 2.2vw, 4.25rem); }
+  /* Başlığın altındaki iki çizgi sayfanın sol kenarından sağ kenarına uzanır;
+     ikisi de kenarı biraz aşar ki uçlar ekrana tam değsin */
+  .ab-hero .scribble { width: 100vw; max-width: none; height: 3rem; margin: .5rem 0 0 calc(50% - 50vw); stroke-width: 2.3; }
+  .ab-hero .scribble path:first-child { transform: translateX(-10.8px) scaleX(1.045); }
+  .ab-hero .scribble path:last-child { transform: translateX(-54px) scaleX(1.2513); }
   .ab-lead { max-width: none; font-size: 1.5rem; line-height: 1.45; }
   .ab-scene { width: 26rem; margin-top: .5rem; }
   .ab-body, .ab-founder { gap: 1.75rem; padding-block: 3rem 3.25rem; }

@@ -945,8 +945,8 @@
     if (finePointer && strs.length) {
       block.addEventListener("pointermove", function (e) {
         if (e.pointerType !== "mouse" || busy) return;
-        var r = scrib.getBoundingClientRect(), sc = r.width / 480;
-        var x = (e.clientX - r.left) / sc, y = (e.clientY - r.top) / sc;
+        var r = scrib.getBoundingClientRect(), sc = r.width / 480, scY = r.height / 40;
+        var x = (e.clientX - r.left) / sc, y = (e.clientY - r.top) / scY;
         var near = x > 0 && x < 480 && Math.abs(y - restY(x)) < 16;
         var t = near ? Math.max(-11, Math.min(11, (y - restY(x)) * 0.75)) : 0;
         if (near) cx = x;
