@@ -7,9 +7,9 @@
 (function () {
   "use strict";
   // PBKDF2-SHA256("kullanıcı adı:şifre"); şifrenin kendisi burada yazmaz
-  var TUZ = "6b33bcdecfc67d68928f0fe1ef5e42b2";
+  var TUZ = "9900a4efff8e762bb9e6110e693d96df";
   var TUR = 600000;
-  var OZET = "514722a85baf8742ff3b84138c95ff6d74283e603bdce9b03a92bcdc987b4a6b";
+  var OZET = "57162f01a48aa38a2e5060bdc9a4c5d2cc6b003244ea64bad8d24906f4d42b34";
   var ANAHTAR = "yg-acik"; // Oturum sekme kapanınca biter
 
   var form = document.querySelector(".yg-form");
