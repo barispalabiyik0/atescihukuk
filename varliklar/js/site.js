@@ -127,6 +127,15 @@
       note.textContent = T.soon(a.querySelector(".dd-t").textContent);
     });
   });
+  // İletişim: menü kapanır, form paneli bulunulan sayfada açılır (iletisim.js)
+  links.forEach(function (a) {
+    if (!a.hasAttribute("data-contact")) return;
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeMenu(false);
+      if (window.iletisimAc) window.iletisimAc(btn);
+    });
+  });
   window.addEventListener("resize", function () { if (open) closeMenu(false); });
 
   // Düğmenin üzerine gelince yıldızlar kıpırdar
