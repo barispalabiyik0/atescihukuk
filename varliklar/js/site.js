@@ -424,6 +424,40 @@
 
   })();
 
+  /* ============================================================ */
+  /* Sosyal medya çizimleri: üzerine gelince zıplayıp sallanır,      */
+  /* basınca ezilip yaylanır                                        */
+  /* ============================================================ */
+  var smNote = doc.querySelector("[data-social-note]"), smTimer;
+  [].slice.call(doc.querySelectorAll("[data-social]")).forEach(function (a, i) {
+    var img = a.querySelector("img");
+    a.addEventListener("click", function (e) {
+      if (motion) {
+        gsap.timeline()
+          .to(img, { scaleX: 1.14, scaleY: 0.8, y: 3, rotation: 0, duration: 0.12, ease: "power2.out", overwrite: true })
+          .to(img, { scaleX: 1, scaleY: 1, y: 0, duration: 0.9, ease: "elastic.out(1.1, .35)" });
+      }
+      // Bağlantısı henüz olmayan simge yalnızca kısa bir not gösterir
+      if (!a.hasAttribute("data-social-soon")) return;
+      e.preventDefault();
+      smNote.textContent = EN ? "Our WhatsApp number has not been added yet." : "WhatsApp numarası henüz eklenmedi.";
+      clearTimeout(smTimer);
+      smTimer = setTimeout(function () { smNote.textContent = ""; }, 2600);
+    });
+    if (!motion) return;
+    a.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var d = i % 2 ? -1 : 1;
+      gsap.timeline()
+        .to(img, { y: -5, scale: 1.1, rotation: 9 * d, duration: 0.22, ease: "power2.out", overwrite: true })
+        .to(img, { rotation: -6 * d, duration: 0.2, ease: "sine.inOut" })
+        .to(img, { y: -2, rotation: 0, duration: 0.8, ease: "elastic.out(1, .4)" });
+    });
+    a.addEventListener("pointerleave", function () {
+      gsap.to(img, { y: 0, scale: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1, .5)", overwrite: true });
+    });
+  });
+
   if (!hasGsap) return;
   ["SplitText", "DrawSVGPlugin"].forEach(function (n) { if (window[n]) gsap.registerPlugin(window[n]); });
   doc.documentElement.classList.add("anim");
