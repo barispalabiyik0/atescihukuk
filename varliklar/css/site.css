@@ -466,10 +466,21 @@ html.akis body { overflow-x: clip; }
   text-wrap: pretty;
 }
 
-/* Çalışma anlayışı ve alanları: aynı ölçüde, yan yana iki bölüm */
+/* Çalışma anlayışı ve alanları: alt alta, çizgisiz */
 .ab-duo { display: grid; gap: 2.75rem; padding-bottom: 3.5rem; }
-.ab-duo section { display: grid; align-content: start; gap: 1.15rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.ab-duo section { display: grid; gap: 1.15rem; }
 .ab-duo strong { font-weight: 600; color: var(--ink); }
+
+/* Tablet ve masaüstü: açılıştan kurucu bölümüne kadar yazılar sayfanın ortasında */
+@media (min-width: 48rem) {
+  .ab-hero, .ab-duo { justify-items: center; text-align: center; }
+  .ab-hero { gap: 1.75rem; padding-block: clamp(2.5rem, 7svh, 4.5rem) clamp(3.5rem, 9svh, 5rem); }
+  .ab-hero .title { font-size: clamp(4rem, 1.5rem + 4.4vw, 6rem); line-height: 1; }
+  .ab-lead { max-width: 35em; font-size: clamp(1.25rem, 1rem + .45vw, 1.4375rem); line-height: 1.5; text-wrap: balance; }
+  .ab-duo { gap: 4rem; padding-bottom: 6rem; }
+  .ab-duo section { justify-items: center; gap: 1.25rem; }
+  .ab-duo .ab-p { max-width: 44em; text-wrap: balance; }
+}
 
 /* Kurucu: sayfadaki tek çizim burada */
 .ab-founder { background: var(--paper-2); }
@@ -479,15 +490,7 @@ html.akis body { overflow-x: clip; }
 .ab-bio .ab-h2 { margin-bottom: .35rem; }
 
 @media (min-width: 64rem) {
-  /* Başlıklar 1. sütunda, sağdaki metinlerin hepsi 7. sütunda başlar */
-  .ab-hero, .ab-duo, .ab-founder .ab-in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
-  .ab-hero { align-items: start; padding-block: clamp(2.5rem, 8svh, 5rem) clamp(3.5rem, 9svh, 5.5rem); }
-  .ab-hero .title { grid-column: 1 / 7; font-size: clamp(4rem, 1.5rem + 4.4vw, 6rem); line-height: .95; }
-  .ab-lead { grid-column: 7 / -1; font-size: clamp(1.4rem, .85rem + .95vw, 1.75rem); line-height: 1.42; }
-  .ab-duo { padding-bottom: 6rem; }
-  .ab-duo section { grid-column: span 6; gap: 1.35rem; padding-top: 2.25rem; }
-  .ab-duo section:first-child { margin-right: 2.5rem; }
-
+  .ab-founder .ab-in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
   .ab-founder .ab-in { align-items: center; padding-block: 7rem; }
   .ab-art { grid-column: 1 / 6; width: min(100%, 27rem); justify-self: center; }
   .ab-bio { grid-column: 7 / -1; gap: 1.35rem; }
