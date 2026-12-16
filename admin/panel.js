@@ -6,7 +6,7 @@
  */
 (function () {
   "use strict";
-  var SAYAC = ""; // GoatCounter hesap adı; boşken "Veri yok" görünür
+  var SAYAC = "atescihukuk"; // GoatCounter hesap adı; boşken "Veri yok" görünür
   var GUN_SAYISI = 14;
   var KAYIT = "yg-girisler";
   var EN_COK = 5;
@@ -49,9 +49,12 @@
       $("ziyaret").classList.remove("pn-yok");
       $("ziyaret-not").textContent = "Son " + GUN_SAYISI + " gündeki ziyaretçi";
       ciz(t.map(function (x, i) { return { gun: gunler[i], sayi: Math.max(0, x - (i ? t[i - 1] : 0)) }; }));
-    }).catch(function () {
-      $("ziyaret-not").textContent = "Ziyaret verisi şu an alınamadı.";
-      $("grafik").querySelector("p").textContent = "Ziyaret verisi şu an alınamadı. Biraz sonra sayfayı yenileyin.";
+    }).catch(function (h) {
+      var kapali = h.message === "403"; // GoatCounter'da "Allow adding visitor counts on your website" kapalı
+      $("ziyaret-not").textContent = kapali ? "GoatCounter'da sayı paylaşımı kapalı." : "Ziyaret verisi şu an alınamadı.";
+      $("grafik").querySelector("p").textContent = kapali
+        ? "Grafik için GoatCounter ayarlarında \"Allow adding visitor counts on your website\" seçeneğini açın."
+        : "Ziyaret verisi şu an alınamadı. Biraz sonra sayfayı yenileyin.";
     });
   }
 
