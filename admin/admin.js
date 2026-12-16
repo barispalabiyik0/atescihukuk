@@ -85,4 +85,20 @@
 
   // Düğme ancak betik çalışınca açılır; yoksa tarayıcı şifreyi adres satırına yazabilirdi
   gonder.disabled = false;
+
+  // Tarayıcı bu sayfayı 10 dakika saklar; yeni sürüm yayınlandıysa sayfa bir kez yenilenir
+  function surum(d) {
+    return Array.from(d.querySelectorAll('script[src], link[href*="admin.css"]'), function (e) {
+      return e.getAttribute("src") || e.getAttribute("href");
+    }).join(" ");
+  }
+  fetch(location.pathname, { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (t) {
+    var yeni = surum(new DOMParser().parseFromString(t, "text/html"));
+    if (!yeni || yeni === surum(document) || sessionStorage.getItem("yg-surum") === yeni) return;
+    sessionStorage.setItem("yg-surum", yeni);
+    location.reload();
+  }).catch(function () {});
 })();
