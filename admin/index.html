@@ -6,12 +6,13 @@
 <title>Yönetici Girişi | Ateşci Hukuk</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.ipify.org https://atescihukuk.goatcounter.com; object-src 'none'; form-action 'none'">
 <meta name="theme-color" content="#f5f4ef">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..700;1,8..60,300..500&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
 <link rel="stylesheet" href="../varliklar/css/site.css?v=29">
-<link rel="stylesheet" href="admin.css?v=5">
+<link rel="stylesheet" href="admin.css?v=6">
 </head>
 <body>
 <main class="yg">
@@ -42,9 +43,19 @@
       <button type="button" data-cikis>Çıkış yap</button>
     </div>
   </header>
+  <nav class="pn-menu" aria-label="Yönetici menüsü">
+    <a href="#" aria-current="page">Ana Sayfa</a>
+    <a href="#sayfalar">Sayfalar</a>
+    <a href="#menu">Site menüsü</a>
+    <a href="#gorseller">Görseller</a>
+    <a href="#form">İletişim formu</a>
+    <a href="#izin">Yayınlama izni</a>
+  </nav>
   <main>
     <h1 class="sr-only" tabindex="-1">Yönetici paneli</h1>
-    <div class="pn-izgara">
+    <p class="pn-durum" role="status" aria-live="polite" data-durum></p>
+    <div data-ekran hidden></div>
+    <div class="pn-izgara" data-ozet>
       <section class="pn-k pn-olcu" aria-labelledby="pn-ziyaret">
         <h2 id="pn-ziyaret">Ziyaretler</h2>
         <p class="pn-sayi pn-yok" data-ziyaret>Veri yok</p>
@@ -80,8 +91,17 @@
       </section>
     </div>
   </main>
+  <div class="pn-cubuk" data-cubuk hidden>
+    <p data-cubuk-yazi></p>
+    <div class="dz-dugmeler">
+      <button type="button" class="dz-d" data-vazgec>Vazgeç</button>
+      <button type="button" class="dz-d dz-ana" data-yayinla>Yayınla</button>
+    </div>
+  </div>
 </div>
-<script src="panel.js?v=3"></script>
-<script src="admin.js?v=6"></script>
+<script src="panel.js?v=4"></script>
+<script src="depo.js?v=1"></script>
+<script src="duzenle.js?v=1"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>

@@ -78,9 +78,14 @@
     panel.hidden = !acik;
     window.scrollTo(0, 0);
     document.title = (acik ? "Yönetici Paneli" : "Yönetici Girişi") + " | Ateşci Hukuk";
-    if (acik) window.panelYukle();
+    if (acik) { window.panelYukle(); window.duzenleyiciAc(); }
   }
-  panel.querySelector("[data-cikis]").addEventListener("click", function () { goruntule(false); ad.focus(); });
+  panel.querySelector("[data-cikis]").addEventListener("click", function () {
+    if (window.Depo.degisen().length && !confirm("Yayınlanmamış değişiklikleriniz silinecek. Çıkılsın mı?")) return;
+    window.duzenleyiciKapat();
+    goruntule(false);
+    ad.focus();
+  });
   try { if (sessionStorage.getItem(ANAHTAR) === OZET) goruntule(true); } catch (e) {}
 
   // Düğme ancak betik çalışınca açılır; yoksa tarayıcı şifreyi adres satırına yazabilirdi

@@ -53,7 +53,7 @@
 
   function barFrom(i) {
     gsap.set(linkBars[i], { clearProps: "transform" });
-    var f = rect(iconBars[i]), t = rect(linkBars[i]);
+    var f = rect(iconBars[i % iconBars.length]), t = rect(linkBars[i]);
     return { x: f.left - t.left, y: f.top - t.top, scaleX: f.width / t.width, scaleY: f.height / t.height, transformOrigin: "0 0" };
   }
 
@@ -105,7 +105,7 @@
     killFloats();
     var tl = gsap.timeline({ onComplete: done });
     linkBars.forEach(function (b, i) {
-      var tr = rect(b), f = rect(iconBars[i]);
+      var tr = rect(b), f = rect(iconBars[i % iconBars.length]);
       tl.to(b, { x: f.left - tr.left, y: f.top - tr.top, scaleX: f.width / tr.width, scaleY: f.height / tr.height, transformOrigin: "0 0", opacity: 1, duration: 0.6, ease: "expo.inOut" }, i * 0.04);
     });
     tl.to(links, { opacity: 0, duration: 0.25, ease: "power2.in" }, 0);
@@ -503,11 +503,12 @@
       : Promise.resolve();
     var ht = doc.querySelector("[data-title]");
     var lead = doc.querySelector("[data-lead]");
-    gsap.set([ht, lead], { autoAlpha: 0, y: 18 });
+    var acilis = [ht, lead].filter(Boolean); // Panelden silinmiş olabilirler
+    gsap.set(acilis, { autoAlpha: 0, y: 18 });
     gsap.set("[data-fade]", { opacity: 0 });
     fontsReady.then(function () {
       gsap.timeline()
-        .to([ht, lead], { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.15 }, 0)
+        .to(acilis, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.15 }, 0)
         .to("[data-fade]", { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.1);
     });
     var rises = [].slice.call(doc.querySelectorAll(".about [data-rise]"));

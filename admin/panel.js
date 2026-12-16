@@ -69,10 +69,12 @@
     if (metin !== undefined) e.textContent = metin;
     return e;
   }
-  var sonVeri = null;
+  var sonVeri = null, sonEn = 0;
   function ciz(veri) {
-    sonVeri = veri;
     var kutu = $("grafik"), W, H = 240, alt = 28, ust = 8;
+    sonVeri = veri;
+    sonEn = kutu.clientWidth;
+    if (!sonEn) return; // Başka bölüm açıkken çizilmez, Ana Sayfa görününce çizilir
     kutu.className = "pn-cizim";
     kutu.textContent = "";
     W = kutu.clientWidth;
@@ -116,7 +118,7 @@
     });
     kutu.append(s, ipucu);
   }
-  window.addEventListener("resize", function () { if (sonVeri && $("grafik").clientWidth) ciz(sonVeri); });
+  new ResizeObserver(function () { if (sonVeri && $("grafik").clientWidth !== sonEn) ciz(sonVeri); }).observe($("grafik"));
 
   /* Son girişler */
   function oku() {
