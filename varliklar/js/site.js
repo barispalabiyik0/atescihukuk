@@ -1,5 +1,5 @@
 /*
- * Ateşci Hukuk – site etkileşimleri (v12: ana sayfa + Hakkımızda)
+ * Ateşci Hukuk – site etkileşimleri (v13: ana sayfa + Hakkımızda, yumuşatılmış hareketler)
  * GSAP (SplitText, DrawSVG).
  * Kütüphaneler yüklenemezse menü yine açılır kapanır; sayfa hareketsiz ama eksiksiz görünür.
  */
@@ -15,6 +15,13 @@
     ? { open: "Open menu", close: "Close menu", soon: function () { return "This page is not ready yet."; } }
     : { open: "Menüyü aç", close: "Menüyü kapat", soon: function (n) { return n + " sayfası henüz hazır değil."; } };
   if (motion) doc.documentElement.classList.add("hareket");
+  // Sayfaya bir geçişle gelindiyse (tarayıcı destekliyorsa) logo ve menü zaten yerindedir
+  window.addEventListener("pagereveal", function (e) {
+    if (!e.viewTransition || !window.gsap) return;
+    var keep = [doc.querySelector(".logo"), doc.querySelector("[data-menu-btn]")].filter(Boolean);
+    gsap.killTweensOf(keep);
+    gsap.set(keep, { clearProps: "opacity,transform,filter" });
+  });
 
   /* ============================================================ */
   /* Menü: simgenin altında açılan küçük liste                      */
@@ -179,12 +186,8 @@
     }
     function startBob() {
       stopBob();
-      // Ara sıra iki küçük sıçrama, sonra dinlenme
-      bob = gsap.timeline({ repeat: -1, repeatDelay: 3.2, delay: 1.2 })
-        .to(arrow, { y: -6, scaleY: 1.06, duration: 0.22, ease: "power2.out" })
-        .to(arrow, { y: 0, scaleY: 1, duration: 0.35, ease: "bounce.out" })
-        .to(arrow, { y: -3, duration: 0.16, ease: "power2.out" })
-        .to(arrow, { y: 0, duration: 0.28, ease: "bounce.out" });
+      // Yavaş, sürekli bir süzülme: ok hiç donmaz, sert de inmez
+      bob = gsap.to(arrow, { y: -5, scaleY: 1.03, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.6 });
     }
     function stopBob() { if (bob) { bob.kill(); bob = null; } }
 
@@ -196,11 +199,11 @@
       toTop.addEventListener("pointerenter", function () {
         if (going) return;
         if (bob) bob.pause();
-        gsap.to(arrow, { y: -7, scaleY: 1.12, scaleX: 0.94, rotation: 0, duration: 0.45, ease: "back.out(2.5)", overwrite: true });
+        gsap.to(arrow, { y: -7, scaleY: 1.1, scaleX: 0.95, rotation: 0, duration: 0.5, ease: "back.out(1.4)", overwrite: true });
       });
       toTop.addEventListener("pointerleave", function () {
         if (going) return;
-        gsap.to(arrow, { y: 0, scaleY: 1, scaleX: 1, duration: 0.6, ease: "elastic.out(1, .4)", overwrite: true, onComplete: function () { if (bob) bob.resume(); } });
+        gsap.to(arrow, { y: 0, scaleY: 1, scaleX: 1, duration: 0.8, ease: "expo.out", overwrite: true, onComplete: function () { if (toTop.classList.contains("is-on") && !going) startBob(); } });
       });
     }
 
@@ -402,11 +405,11 @@
     });
     sunBtn.addEventListener("click", function () {
       breathe.pause();
-      gsap.fromTo(rw, { scale: 1.4 }, { scale: 1, duration: 1.5, ease: "elastic.out(1, .35)", overwrite: true, onComplete: function () { breathe.restart(); } });
+      gsap.fromTo(rw, { scale: 1.3 }, { scale: 1, duration: 1.3, ease: "elastic.out(1, .6)", overwrite: true, onComplete: function () { breathe.restart(); } });
       gsap.to(spin, { timeScale: 14, duration: 0.15, yoyo: true, repeat: 1, repeatDelay: 0.5, ease: "power2.inOut", onComplete: function () { gsap.to(spin, { timeScale: sunBtn.matches(":hover") ? 7 : 1, duration: 0.8 }); } });
       gsap.timeline()
         .to(face, { y: -12, scaleX: 0.95, scaleY: 1.06, duration: 0.18, ease: "power2.out" })
-        .to(face, { y: 0, scaleX: 1, scaleY: 1, duration: 1, ease: "elastic.out(1, .35)" });
+        .to(face, { y: 0, scaleX: 1, scaleY: 1, duration: 0.9, ease: "elastic.out(1, .6)" });
       gsap.fromTo(glow, { opacity: 1, scale: 0.8 }, { opacity: 0, scale: 1.7, duration: 1.3, ease: "power2.out", clearProps: "opacity,transform" });
     });
     // Yüz, imlecin olduğu yöne hafifçe döner
@@ -435,7 +438,7 @@
       if (motion) {
         gsap.timeline()
           .to(img, { scaleX: 1.14, scaleY: 0.8, y: 3, rotation: 0, duration: 0.12, ease: "power2.out", overwrite: true })
-          .to(img, { scaleX: 1, scaleY: 1, y: 0, duration: 0.9, ease: "elastic.out(1.1, .35)" });
+          .to(img, { scaleX: 1, scaleY: 1, y: 0, duration: 0.7, ease: "back.out(2)" });
       }
       // Bağlantısı henüz olmayan simge yalnızca kısa bir not gösterir
       if (!a.hasAttribute("data-social-soon")) return;
@@ -448,13 +451,13 @@
     a.addEventListener("pointerenter", function (e) {
       if (e.pointerType !== "mouse") return;
       var d = i % 2 ? -1 : 1;
+      // Tek bir yumuşak eğilme: kalkar, hafifçe döner, yavaşça yerleşir
       gsap.timeline()
-        .to(img, { y: -5, scale: 1.1, rotation: 9 * d, duration: 0.22, ease: "power2.out", overwrite: true })
-        .to(img, { rotation: -6 * d, duration: 0.2, ease: "sine.inOut" })
-        .to(img, { y: -2, rotation: 0, duration: 0.8, ease: "elastic.out(1, .4)" });
+        .to(img, { y: -5, scale: 1.1, rotation: 7 * d, duration: 0.3, ease: "power3.out", overwrite: true })
+        .to(img, { y: -3, rotation: 0, duration: 0.9, ease: "expo.out" });
     });
     a.addEventListener("pointerleave", function () {
-      gsap.to(img, { y: 0, scale: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1, .5)", overwrite: true });
+      gsap.to(img, { y: 0, scale: 1, rotation: 0, duration: 0.7, ease: "expo.out", overwrite: true });
     });
   });
 
@@ -471,31 +474,68 @@
   var fontsReady = doc.fonts && doc.fonts.ready
     ? Promise.race([doc.fonts.ready, new Promise(function (r) { setTimeout(r, 1500); })])
     : Promise.resolve();
+  var quote = doc.querySelector(".quote-block blockquote p");
+  var fades = gsap.utils.toArray("[data-fade]");
+  // Yazı ve resim "odaktan" gelir: yeri hızla oturur, netliği biraz daha geç gelir
   gsap.set("[data-title]", { autoAlpha: 0 });
-  gsap.set("[data-fade]", { opacity: 0, y: 14 });
+  gsap.set(fades, { opacity: 0, y: 12, filter: "blur(6px)" });
   gsap.set(bBtns, { scale: 0 });
-  gsap.set(".kids", { opacity: 0, y: 12 });
-  gsap.set(sunBtn, { opacity: 0, scale: 0.6, y: 30 });
+  gsap.set(".kids", { opacity: 0, y: 28, scale: 0.97, filter: "blur(12px)" });
+  gsap.set(".strings", { opacity: 0 });
+  gsap.set(sunBtn, { opacity: 0, scale: 0.62, y: 44, filter: "blur(10px)" });
 
   fontsReady.then(function () {
     var ht = doc.querySelector("[data-title]");
     // Harfler baştan ayrılır; açılıştan sonra satır kalıpları kalkınca yazı kaymaz
     var split = window.SplitText ? SplitText.create(ht, { type: "lines,words,chars", mask: "lines" }) : null;
     var lines = split ? split.lines : [ht];
+    // Alıntı kelime kelime, okuma hızında belirir
+    var qSplit = quote && window.SplitText ? SplitText.create(quote, { type: "words" }) : null;
+    if (qSplit) gsap.set(qSplit.words, { opacity: 0, y: 8, filter: "blur(5px)" });
     gsap.set(ht, { autoAlpha: 1 });
-    var tl = gsap.timeline({ onComplete: function () { titleFx(ht, split); } });
+    var tl = gsap.timeline({ onComplete: function () { titleFx(ht, split); depth(); } });
     tl.from(lines, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.1 }, 0)
-      .to(".kids", { opacity: 1, y: 0, duration: 1.1, ease: "expo.out" }, 0.25)
-      .to(sunBtn, { opacity: 1, scale: 1, y: 0, duration: 1.4, ease: "expo.out" }, 0.4)
-      .to(bBtns, { scale: 1, duration: 1, ease: "back.out(1.8)", stagger: { each: 0.08, onComplete: function () { sway(bBtns.indexOf(this.targets()[0])); } } }, 0.55)
-      .to("[data-fade]", { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08 }, 0.45);
+      .to(".kids", { opacity: 1, duration: 0.45, ease: "power1.out" }, 0.15)
+      .to(".strings", { opacity: 1, duration: 0.6, ease: "power1.out" }, 0.55)
+      .to(".kids", { y: 0, scale: 1, duration: 1.4, ease: "expo.out" }, 0.15)
+      .to(".kids", { filter: "blur(0px)", duration: 1.5, ease: "power2.out", clearProps: "filter" }, 0.15)
+      .to(sunBtn, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.35)
+      .to(sunBtn, { scale: 1, y: 0, duration: 1.6, ease: "expo.out" }, 0.35)
+      .to(sunBtn, { filter: "blur(0px)", duration: 1.5, ease: "power2.out", clearProps: "filter" }, 0.35)
+      .to(bBtns, { scale: 1, duration: 1, ease: "back.out(1.5)", stagger: { each: 0.07, onComplete: function () { sway(bBtns.indexOf(this.targets()[0])); } } }, 0.5)
+      .to(fades, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.07 }, 0.45)
+      .to(fades, { filter: "blur(0px)", duration: 1.2, ease: "power2.out", stagger: 0.07, clearProps: "filter" }, 0.45);
+    if (qSplit) tl.to(qSplit.words, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "expo.out", stagger: 0.035 }, 0.95)
+      .add(function () { qSplit.revert(); });
     if (window.DrawSVGPlugin) tl.from(".scribble [data-draw]", { drawSVG: "0%", duration: 1.1, ease: "power2.inOut", stagger: 0.25 }, 0.6);
   });
 
+  /* ============================================================ */
+  /* Derinlik: imleç gezinirken güneş ve başlık farklı hızlarda      */
+  /* kayar, sahne iki katmanlı görünür (yalnızca fareyle)            */
+  /* ============================================================ */
+  function depth() {
+    if (!finePointer) return;
+    var layers = [[sunBtn, 14], [doc.querySelector(".title-block"), 5]].filter(function (l) { return l[0]; });
+    if (!layers.length) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    function step() {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      layers.forEach(function (l) { l[0].style.translate = (-cx * l[1]).toFixed(2) + "px " + (-cy * l[1]).toFixed(2) + "px"; });
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.0008) requestAnimationFrame(step); else running = false;
+    }
+    function aim(x, y) { tx = x; ty = y; if (!running) { running = true; requestAnimationFrame(step); } }
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      aim(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
+    });
+    doc.documentElement.addEventListener("pointerleave", function () { aim(0, 0); });
+  }
 
   /* ============================================================ */
-  /* Hakkımızda: başlık ve giriş yazısı açılır, kaydırdıkça metin    */
-  /* sakince belirir. Başka hareket yok                              */
+  /* Hakkımızda: başlık satır satır yükselir, giriş yazısı odaktan   */
+  /* gelir; kaydırdıkça bölümler okuma sırasıyla belirir, çizim      */
+  /* yazıdan daha yavaş kayar ve hafifçe soluk alır                  */
   /* ============================================================ */
   function aboutPage() {
     var fontsReady = doc.fonts && doc.fonts.ready
@@ -503,25 +543,74 @@
       : Promise.resolve();
     var ht = doc.querySelector("[data-title]");
     var lead = doc.querySelector("[data-lead]");
-    var acilis = [ht, lead].filter(Boolean); // Panelden silinmiş olabilirler
-    gsap.set(acilis, { autoAlpha: 0, y: 18 });
-    gsap.set("[data-fade]", { opacity: 0 });
+    var fades = gsap.utils.toArray("[data-fade]");
+    // Panelden silinmiş olabilirler
+    if (ht) gsap.set(ht, { autoAlpha: 0 });
+    if (lead) gsap.set(lead, { autoAlpha: 0, y: 18, filter: "blur(6px)" });
+    gsap.set(fades, { opacity: 0, filter: "blur(4px)" });
     fontsReady.then(function () {
-      gsap.timeline()
-        .to(acilis, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.15 }, 0)
-        .to("[data-fade]", { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.1);
+      var tl = gsap.timeline();
+      if (ht) {
+        var split = window.SplitText ? SplitText.create(ht, { type: "lines", mask: "lines" }) : null;
+        gsap.set(ht, { autoAlpha: 1 });
+        tl.from(split ? split.lines : ht, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.1, onComplete: function () { if (split) split.revert(); } }, 0);
+      }
+      if (lead) tl.to(lead, { autoAlpha: 1, y: 0, duration: 1.2, ease: "expo.out" }, 0.2)
+        .to(lead, { filter: "blur(0px)", duration: 1.3, ease: "power2.out", clearProps: "filter" }, 0.2);
+      tl.to(fades, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.1)
+        .to(fades, { filter: "blur(0px)", duration: 1, ease: "power2.out", clearProps: "filter" }, 0.1);
     });
+
+    // Aynı anda görünen öğeler okuma sırasıyla, aralarında kısa bir nefesle gelir
     var rises = [].slice.call(doc.querySelectorAll(".about [data-rise]"));
+    function show(list) {
+      list.forEach(function (el, i) {
+        var d = i * 0.12;
+        gsap.to(el, { opacity: 1, duration: 0.6, ease: "power1.out", delay: d });
+        gsap.to(el, { y: 0, duration: 1.3, ease: "expo.out", delay: d });
+        gsap.to(el, { filter: "blur(0px)", duration: 1.1, ease: "power2.out", delay: d, onComplete: function () { el.style.filter = "none"; } });
+      });
+    }
+    var art = doc.querySelector(".about .ab-art");
+    if (art) gsap.set(art, { opacity: 0, y: 40, scale: 0.96, filter: "blur(10px)" });
+    function showArt() {
+      gsap.to(art, { opacity: 1, duration: 0.6, ease: "power1.out" });
+      gsap.to(art, { y: 0, scale: 1, duration: 1.6, ease: "expo.out", onComplete: function () {
+        // Dururken de canlı: çok yavaş bir soluk
+        gsap.to(art, { y: -5, rotation: 0.5, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      } });
+      gsap.to(art, { filter: "blur(0px)", duration: 1.6, ease: "power2.out", clearProps: "filter" });
+    }
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
+        var batch = [];
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
           io.unobserve(en.target);
-          gsap.to(en.target, { opacity: 1, y: 0, duration: 1, ease: "expo.out" });
+          if (en.target === art) showArt(); else batch.push(en.target);
         });
+        batch.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+        if (batch.length) show(batch);
       }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
       rises.forEach(function (el) { io.observe(el); });
-    } else gsap.set(rises, { opacity: 1, y: 0 });
+      if (art) io.observe(art);
+    } else {
+      gsap.set(rises, { opacity: 1, y: 0, filter: "none" });
+      if (art) gsap.set(art, { opacity: 1, y: 0, scale: 1, filter: "none" });
+    }
+
+    // Çizim yazıdan daha yavaş kayar: iki katman, derinlik hissi
+    if (art) {
+      var ticking = false;
+      function drift() {
+        ticking = false;
+        var r = art.getBoundingClientRect();
+        var off = (r.top + r.height / 2 - innerHeight / 2) * -0.08;
+        art.style.translate = "0 " + gsap.utils.clamp(-40, 40, off).toFixed(1) + "px";
+      }
+      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+      drift();
+    }
   }
 
   /* ============================================================ */

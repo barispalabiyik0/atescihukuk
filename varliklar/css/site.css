@@ -637,10 +637,23 @@ html.akis .ab-foot { padding-top: 2rem; }
 }
 
 /* Hareket açıkken kaydırınca belirecek öğeler önce gizli bekler */
-html.hareket .about [data-rise] { opacity: 0; transform: translateY(18px); }
+html.hareket .about [data-rise] { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+html.hareket .about .ab-art { opacity: 0; }
+
+/* Sayfalar arası geçiş (destekleyen tarayıcılarda): eski sayfa hızla
+   yukarı süzülüp çekilir, logo ve menü düğmesi yerinde kalır, yeni sayfa
+   kendi açılışını yapar. Desteklemeyen tarayıcıda her şey eskisi gibi. */
+@view-transition { navigation: auto; }
+.top .logo { view-transition-name: logo; }
+.top .menu-btn { view-transition-name: menu-btn; }
+::view-transition-old(root) { animation: sayfa-cik .32s cubic-bezier(.7, 0, .84, 0) both; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(logo), ::view-transition-group(menu-btn) { animation-duration: .5s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+@keyframes sayfa-cik { to { opacity: 0; transform: translateY(-12px); filter: blur(4px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  @view-transition { navigation: none; }
 }
 
 /* ---------------------------------------------------------------- */
