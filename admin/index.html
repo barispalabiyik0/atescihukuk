@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..700;1,8..60,300..500&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
 <link rel="stylesheet" href="../varliklar/css/site.css?v=29">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body>
 <main class="yg">
@@ -47,8 +47,8 @@
     <div class="pn-izgara">
       <section class="pn-k pn-olcu" aria-labelledby="pn-ziyaret">
         <h2 id="pn-ziyaret">Ziyaretler</h2>
-        <p class="pn-sayi pn-yok">Veri yok</p>
-        <p class="pn-not">Sitede ziyaret ölçümü henüz kurulmadı.</p>
+        <p class="pn-sayi pn-yok" data-ziyaret>Veri yok</p>
+        <p class="pn-not" data-ziyaret-not>Sitede ziyaret ölçümü henüz kurulmadı.</p>
       </section>
       <section class="pn-k pn-olcu" aria-labelledby="pn-ileti">
         <h2 id="pn-ileti">Form iletileri</h2>
@@ -66,8 +66,8 @@
         <p class="pn-not" data-yayin-not>Denetleniyor</p>
       </section>
       <section class="pn-k pn-tam" aria-labelledby="pn-grafik">
-        <h2 id="pn-grafik">Aktif ziyaretçiler</h2>
-        <div class="pn-grafik"><p>Veri yok. Ziyaret ölçümü kurulunca zamana göre grafik burada görünecek.</p></div>
+        <h2 id="pn-grafik">Günlük ziyaretçiler</h2>
+        <div class="pn-grafik" data-grafik><p>Veri yok. Ziyaret ölçümü kurulunca zamana göre grafik burada görünecek.</p></div>
       </section>
       <section class="pn-k pn-tam" aria-labelledby="pn-giris">
         <h2 id="pn-giris">Son girişler</h2>
@@ -81,7 +81,7 @@
     </div>
   </main>
 </div>
-<script src="panel.js?v=2"></script>
+<script src="panel.js?v=3"></script>
 <script src="admin.js?v=6"></script>
 </body>
 </html>

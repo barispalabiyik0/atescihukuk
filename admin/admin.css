@@ -73,6 +73,31 @@
   background: repeating-linear-gradient(to top, var(--rule) 0 1px, transparent 1px 25%);
 }
 .pn-grafik p { max-width: 26rem; padding: .25rem .75rem; background: #fbfaf6; }
+/* Dolu grafik */
+.pn-cizim { position: relative; margin-top: 1rem; }
+.pn-cizim svg { width: 100%; height: 15rem; overflow: visible; }
+.pn-cizim text { font-family: var(--sans); font-size: 14px; fill: var(--lead); }
+.pn-cizim .g { stroke: var(--rule); stroke-width: 1; }
+.pn-cizim .s { fill: var(--ink-3); }
+.pn-cizim .v:hover .s, .pn-cizim .v:focus .s { fill: var(--ink); }
+.pn-cizim .v { outline: none; }
+.pn-cizim .v:focus-visible .a { stroke: var(--ink); stroke-width: 2; }
+.pn-cizim .a { fill: transparent; }
+.pn-ipucu {
+  position: absolute;
+  top: 0;
+  padding: .3rem .6rem;
+  font-size: .9375rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: .3rem;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.pn-ipucu[hidden] { display: none; }
+.pn-ipucu strong { font-weight: 700; }
 .pn-tablo { width: 100%; margin-top: .75rem; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
 .pn-tablo[hidden], .pn-bos[hidden] { display: none; }
 .pn-tablo th { padding: .5rem 1rem .5rem 0; font-size: .9375rem; font-weight: 400; color: var(--lead); }
