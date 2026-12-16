@@ -58,7 +58,7 @@
     note.textContent = "Denetleniyor...";
     ozet(metin).then(function (o) {
       note.textContent = "";
-      if (o === OZET) { ad.value = ""; goruntule(true); panel.querySelector("h1").focus(); }
+      if (o === OZET) { window.girisKaydet(ad.value.trim().toLowerCase()); ad.value = ""; goruntule(true); panel.querySelector("h1").focus(); }
       else { note.textContent = "Kullanıcı adı ya da şifre yanlış."; sifre.focus(); }
     }).catch(function () {
       note.textContent = "Giriş yapılamadı. Lütfen yeniden deneyin.";
@@ -77,7 +77,7 @@
     giris.hidden = acik;
     panel.hidden = !acik;
     window.scrollTo(0, 0);
-    document.title = (acik ? "Ana Sayfa | Yönetici Paneli" : "Yönetici Girişi") + " | Ateşci Hukuk";
+    document.title = (acik ? "Yönetici Paneli" : "Yönetici Girişi") + " | Ateşci Hukuk";
     if (acik) window.panelYukle();
   }
   panel.querySelector("[data-cikis]").addEventListener("click", function () { goruntule(false); ad.focus(); });
